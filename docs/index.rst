@@ -101,6 +101,7 @@ This work was funded by the European Union through the QuGANTIC project and the 
    Tutorials/building_photonic_device/building_photonic_device
    Tutorials/optical_simulation_femwell/optical_simulation_femwell
    Tutorials/poisson_drift_diffusion_solcore/poisson_drift_diffusion_solcore
+   Tutorials/graded_alloy_nextnano/graded_alloy_nextnano
    Tutorials/rf_simulation/rf_simulation
    Tutorials/rf_simulation_charge_transport/rf_simulation_charge_transport
    Tutorials/dc_electro_optical/dc_electro_optical
