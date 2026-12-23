@@ -98,6 +98,7 @@ This work was funded by the European Union through the QuGANTIC project and the 
    :maxdepth: 3
    :caption: Tutorials
 
+   Tutorials/material_properties/material_properties
    Tutorials/building_photonic_device/building_photonic_device
    Tutorials/optical_simulation_femwell/optical_simulation_femwell
    Tutorials/poisson_drift_diffusion_solcore/poisson_drift_diffusion_solcore
