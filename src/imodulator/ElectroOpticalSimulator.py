@@ -31,7 +31,7 @@ except ModuleNotFoundError:
 
 from skfem.io.meshio import from_meshio
 from skfem.visuals.matplotlib import draw_mesh2d
-from skfem import Basis, ElementTriP1, ElementVector, ElementDG, Functional
+from skfem import Basis, ElementTriP1, ElementVector, ElementDG, Functional, ElementTriP0
 from skfem.helpers import inner, cross
 
 
@@ -193,6 +193,21 @@ class ElectroOpticalSimulator:
             if name in self.photodevice.resolutions_optical.keys():
                 self.resolutions[name] = self.photodevice.resolutions_eo[name]
 
+    def _dofs_of(self, photo_polygon) -> np.ndarray:
+            """
+            The ``self.basis`` dofs owned by a photopolygon, together with those of any junction entity that falls inside it. With ``ElementTriP0`` there is exactly one dof per element.
+            """
+            elements_idxs = np.asarray(self.mesh.subdomains[photo_polygon.name], dtype=int)
+    
+            # Sweep through all the junctions and see which fall within the semiconductor
+            for name, junction_poly in self.junction_entities.items():
+                if photo_polygon.polygon.contains(junction_poly):
+                    elements_idxs = np.concatenate(
+                        (elements_idxs, np.asarray(self.mesh.subdomains[name], dtype=int))
+                    )
+    
+            return self.basis.element_dofs[:, elements_idxs].flatten()
+    
     def make_mesh(
         self,
         default_resolution_min: float = 1e-12,
@@ -220,8 +235,8 @@ class ElectroOpticalSimulator:
                 mesh_scaling_factor=mesh_scaling_factor,
             )
         )
-        # Choosing each element as ElementTriP1 is crucial as the dofs that assumes are the mesh vertices
-        self.basis = Basis(self.mesh, ElementTriP1(), intorder=3)
+
+        self.basis = Basis(self.mesh, ElementTriP0())
 
     def plot_polygons(
         self,
@@ -316,7 +331,7 @@ class ElectroOpticalSimulator:
                                     (
                                         3,
                                         3,
-                                        self.mesh.nvertices,
+                                        self.basis.N,
                                         N_bias_points,
                                         photo_polygon.electro_optic_module.n_effects,
                                     ),
@@ -337,17 +352,20 @@ class ElectroOpticalSimulator:
             ):
                 if photo_polygon.electro_optic_module is not None:
                     if issubclass(photo_polygon.electro_optic_module, ElectroOpticalModel):
-                        elements_idxs = self.mesh.subdomains[photo_polygon.name]
-                        triangles = self.mesh.t[:, elements_idxs]
-                        vertices_idxs = np.unique(triangles.flatten())
+                        # elements_idxs = self.mesh.subdomains[photo_polygon.name]
+                        # triangles = self.mesh.t[:, elements_idxs]
+                        # vertices_idxs = np.unique(triangles.flatten())
+
+                        dofs_idxs = self._dofs_of(photo_polygon)
+                        centroids = np.mean(self.mesh.p[:, self.mesh.t], axis=1)
 
                         # Loop through all the voltages
 
                         EO_model_name = photo_polygon.electro_optic_module.__name__
 
                         for voltage_idx in range(N_bias_points):
-                            x = self.mesh.p[0, vertices_idxs]
-                            y = self.mesh.p[1, vertices_idxs]
+                            x = centroids[0, dofs_idxs]
+                            y = centroids[1, dofs_idxs]
 
                             mun = self.photodevice.charge["mun"][voltage_idx](x, y)
                             mup = self.photodevice.charge["mup"][voltage_idx](x, y)
@@ -379,7 +397,7 @@ class ElectroOpticalSimulator:
 
                             for perm_idx, perm in enumerate(perms):
                                 epsilon_optical_all[EO_model_name]["dperms"][
-                                    :, :, vertices_idxs, voltage_idx, perm_idx
+                                    :, :, dofs_idxs, voltage_idx, perm_idx
                                 ] = perm
 
                             epsilon_optical_all[EO_model_name]["labels"] = labels
@@ -485,8 +503,9 @@ class ElectroOpticalSimulator:
         rot = Rx(GAMMA) @ Ry(BETA) @ Rz(ALPHA)
 
         # Generate the optical field
-        x = self.mesh.p[0, :]
-        y = self.mesh.p[1, :]
+        centroids = np.mean(self.mesh.p[:, self.mesh.t], axis=1)
+        x = centroids[0, :]
+        y = centroids[1, :]
 
         self.Eopt_a = np.asarray(
             [
@@ -524,7 +543,7 @@ class ElectroOpticalSimulator:
             dperms = data["dperms"]
             labels = data["labels"]
 
-            integrands_tmp = np.zeros((self.mesh.nvertices, len(labels)), dtype=np.complex128)
+            integrands_tmp = np.zeros((self.basis.N, len(labels)), dtype=np.complex128)
             for dperm_idx in range(dperms.shape[-1]):  # The last index is the neffects index
                 base_epsilon = dperms[
                     :, :, :, base_epsilon_voltage_idx, dperm_idx
