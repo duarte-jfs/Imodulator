@@ -47,14 +47,13 @@ class SemiconductorPolygon:
 
         optical_mesh_settings (dict[str, float]): The mesh settings for optical simulations. It is a dictionary with the same keys as ``eo_mesh_settings``.
 
-        charge_transport_simulator_kwargs (dict | None): Additional keyword arguments for the charge transport simulator.
-            charge_transport_simulator_kwargs;
-                    "material_definition":Union[None,str], If not defined, default is "Ga(x)In(1-x)As(y)P(1-y)" should be available in Nextnano
-                    "doping_conc": Union[None,float],
-                    "doping_type": Union[None,str],
-                    "alloy_type":Union[None,str], If not defined, default is "quaternary_constant{}" should be available in Nextnano
-                    "alloy_y": Union[None,list],
-                    "alloy_x":Union[None,list],
+        charge_transport_simulator_kwargs (dict | None): The material inputs of the charge-transport simulators. Each simulator reads its own keys and ignores the others:
+
+            * **ChargeSimulatorNN**: ``material_definition`` (nextnano material name, ``None`` gives ``"Ga(x)In(1-x)As(y)P(1-y)"``), ``alloy_type``, ``alloy_x``, ``alloy_y``, ``doping_type`` (``"n"`` or ``"p"``) and ``doping_conc`` (cm^-3). ``alloy_type`` is ``"quaternary_constant"`` (the default) or ``"quaternary_linear"``. For ``"quaternary_linear"``, ``alloy_x`` and ``alloy_y`` are ``[start, end]`` pairs: the composition changes linearly from the start values, where the simulation line enters the polygon, to the end values, where it leaves it. See :doc:`/ChargeSimulators/ChargeSimulatorNN`.
+            * **ChargeSimulatorSolcore**: ``sol_obp_material`` (an ``openbandparams`` alloy), ``sol_Na`` and ``sol_Nd`` (cm^-3), ``sol_electron_minority_lifetime`` and ``sol_hole_minority_lifetime`` (s).
+            * **ChargeSimulatorCHARGE**: ``doping_type``, ``doping_conc``, ``sol_obp_material`` and ``alloy_y``.
+
+            The composition given here is only used by the charge-transport solve. ``optical_material``, ``rf_eps`` and ``electro_optic_module_kwargs`` are set separately.
 
     """
 
