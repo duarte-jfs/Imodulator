@@ -85,12 +85,31 @@ def get_normalized_vector(line: LineString):
 
 
 ## Functions to be used on the Solcore solver to get the interpolated values of the charge transport simulation on the 2D geometry of the photonic device.
-def make_interp(poly_union, interp_y, unit):
+def make_interp(poly_union, simulation_line, interp_s, unit):
+
+    # Simulation line origin and direction
+    x0, y0 = simulation_line.coords[0]
+    x1, y1 = simulation_line.coords[-1]
+
+    direction = np.array([x1 - x0, y1 - y0])
+    direction = direction / np.linalg.norm(direction)
+
     def f(x, y):
+
+        # Check whether points are inside the geometry
         pts = shapely.points(x, y)
         inside = shapely.covers(poly_union, pts)
 
-        vals = interp_y(y)
+        # Project coordinates onto simulation line
+        s = (
+            (x - x0) * direction[0]
+            + (y - y0) * direction[1]
+        )
+
+        # Interpolate along simulation line
+        vals = interp_s(s)
+
+        # Zero outside geometry
         vals = np.where(inside, vals, 0.0)
 
         return vals * unit
@@ -98,12 +117,27 @@ def make_interp(poly_union, interp_y, unit):
     return f
 
 
-def make_vector_interp(poly_union, interp_y, vec, unit):
+def make_vector_interp(poly_union, interp_s, simulation_line, vec, unit):
+
+    # Simulation line origin and direction
+    x0, y0 = simulation_line.coords[0]
+    x1, y1 = simulation_line.coords[-1]
+
+    direction = np.array([x1 - x0, y1 - y0])
+    direction = direction / np.linalg.norm(direction)
+
     def f(x, y):
+
         pts = shapely.points(x, y)
         inside = shapely.covers(poly_union, pts)
 
-        vals = interp_y(y)
+        # Project coordinates onto simulation line
+        s = (
+            (x - x0) * direction[0]
+            + (y - y0) * direction[1]
+        )
+
+        vals = interp_s(s)
         vals = np.where(inside, vals, 0.0)
 
         return vals[..., np.newaxis] * vec * unit
@@ -819,19 +853,19 @@ class ChargeSimulatorNN:
             mun_int_interp = interp1d(y, self.mun[i], bounds_error=False, fill_value=0)
             mup_int_interp = interp1d(y, self.mup[i], bounds_error=False, fill_value=0)
 
-            Ec_int.append(make_interp(poly_union, Ec_int_interp, reg.eV))
-            Ev_int.append(make_interp(poly_union, Ev_int_interp, reg.eV))
-            Efn_int.append(make_interp(poly_union, Efn_int_interp, reg.eV))
-            Efp_int.append(make_interp(poly_union, Efp_int_interp, reg.eV))
-            N_int.append(make_interp(poly_union, N_int_interp, reg.cm**-3))
-            P_int.append(make_interp(poly_union, P_int_interp, reg.cm**-3))
+            Ec_int.append(make_interp(poly_union, self.simulation_line, Ec_int_interp, reg.eV))
+            Ev_int.append(make_interp(poly_union, self.simulation_line, Ev_int_interp, reg.eV))
+            Efn_int.append(make_interp(poly_union, self.simulation_line, Efn_int_interp, reg.eV))
+            Efp_int.append(make_interp(poly_union, self.simulation_line, Efp_int_interp, reg.eV))
+            N_int.append(make_interp(poly_union, self.simulation_line, N_int_interp, reg.cm**-3))
+            P_int.append(make_interp(poly_union, self.simulation_line, P_int_interp, reg.cm**-3))
             Efield_int.append(
                 make_vector_interp(
-                    poly_union, Efield_int_interp, self.sim_vector_norm, reg.kV / reg.cm
+                    poly_union, Efield_int_interp, self.simulation_line,self.sim_vector_norm, reg.kV / reg.cm
                 )
             )
-            mun_int.append(make_interp(poly_union, mun_int_interp, reg.cm**2 / reg.V / reg.s))
-            mup_int.append(make_interp(poly_union, mup_int_interp, reg.cm**2 / reg.V / reg.s))
+            mun_int.append(make_interp(poly_union, self.simulation_line, mun_int_interp, reg.cm**2 / reg.V / reg.s))
+            mup_int.append(make_interp(poly_union, self.simulation_line, mup_int_interp, reg.cm**2 / reg.V / reg.s))
 
         self.photonicdevice.charge = {
             "Ec": Ec_int,
@@ -1450,7 +1484,7 @@ class ChargeSimulatorSolcore:
         for name, line in self.line_segments.items():
             x0, x1 = line.xy[0]
             y0, y1 = line.xy[1]
-            D = y1 - y0  # Distance between the two points in the y direction
+            D = np.sqrt((x1 - x0)**2 + (y1 - y0)**2)  # Distance between the two points 
             layer = Layer(D * 1e-6, material=self.solcore_materials[name])
             junction_layers.append(layer)
 
@@ -1461,10 +1495,7 @@ class ChargeSimulatorSolcore:
         self.junction.mesh = self.mesh * 1e-6  # Convert from um to m
 
         ## For some reason the solver always crashes if the mesh does not start at 0. Therefore, we will set the initial point of the mesh to 0.
-        # self.junction.mesh -= np.min(self.junction.mesh)
-        self.junction.mesh -= min(
-            self.junction.mesh, key=lambda x: abs(x - self.simulation_line.coords[0][1] * 1e-6)
-        )
+        self.junction.mesh -= self.junction.mesh[0]  # Set the initial point of the mesh to 0
 
     def _create_materials(self):
         """
@@ -1549,58 +1580,113 @@ class ChargeSimulatorSolcore:
         # Store the materials in the simulator
         self.solcore_materials = solcore_materials
 
-    def _create_mesh(self):
+    def _create_mesh(self, transition_width=0.5):
         """
-        Here we create a mesh for the device based on the line segments.
+        Create a 1D mesh along the simulation line using GMSH.
 
-        This meshing is handled by gmsh.
+        Each segment has a constant target mesh spacing, except within
+        the transition_width distance before its endpoint, where the
+        spacing transitions linearly to that of the following segment.
 
-        The mesh is stored in self.mesh as a numpy array of x-coordinates.
-
+        Parameters
+        ----------
+        transition_width : float
+            Linear transition width in um. Default: 0.5 um (500 nm).
         """
 
         gmsh.initialize()
 
-        gmsh.model.add("mesh1d")
+        try:
+            gmsh.model.add("mesh1d")
 
-        point_tags = []
-        # Add all the points that comprise our line to the GMSH model
-        for name, segment in self.line_segments.items():
-            x0, x1 = segment.xy[0]
-            y0, y1 = segment.xy[1]
+            segments = list(self.line_segments.items())
 
-            tag = gmsh.model.geo.addPoint(
-                y0, 0, 0, self.photonicdevice.resolutions_charge[name]["resolution"]
+            if not segments:
+                raise ValueError("No line segments defined.")
+
+            lengths = []
+            resolutions = []
+
+            for name, segment in segments:
+
+                x0, y0 = segment.coords[0]
+                x1, y1 = segment.coords[-1]
+
+                lengths.append(np.hypot(x1 - x0, y1 - y0))
+
+                resolutions.append(
+                    self.photonicdevice.resolutions_charge[name]["resolution"]
+                )
+
+            lengths = np.asarray(lengths)
+            resolutions = np.asarray(resolutions)
+
+            if np.any(lengths <= 0):
+                raise ValueError("All segments must have positive length.")
+
+            if transition_width <= 0:
+                raise ValueError("transition_width must be positive.")
+
+            # Cumulative coordinates
+            boundaries = np.concatenate(([0], np.cumsum(lengths)))
+
+            # Create GMSH geometry
+            point_tags = []
+
+            for s in boundaries:
+                tag = gmsh.model.geo.addPoint(s, 0, 0, np.max(resolutions))
+                point_tags.append(tag)
+
+            for i in range(len(point_tags) - 1):
+                gmsh.model.geo.addLine(point_tags[i], point_tags[i + 1])
+
+            gmsh.model.geo.synchronize()
+
+            # Disable point-based mesh sizing
+            gmsh.option.setNumber("Mesh.MeshSizeFromPoints", 0)
+            gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 0)
+            gmsh.option.setNumber("Mesh.MeshSizeExtendFromBoundary", 0)
+
+            # Build piecewise-linear mesh-size function
+            expression = f"{resolutions[0]:.16g}"
+
+            for i in range(len(segments) - 1):
+
+                h0 = resolutions[i]
+                h1 = resolutions[i + 1]
+
+                boundary = boundaries[i + 1]
+
+                # Transition width cannot exceed segment length
+                width = min(transition_width, lengths[i])
+
+                start = boundary - width
+
+                ramp = (
+                    f"min(1,max(0,(x-{start:.16g})/{width:.16g}))"
+                )
+
+                expression += f"+({h1-h0:.16g})*{ramp}"
+
+            # Define GMSH mesh-size field
+            field = gmsh.model.mesh.field.add("MathEval")
+
+            gmsh.model.mesh.field.setString(
+                field, "F", expression
             )
 
-            point_tags.append(tag)
+            gmsh.model.mesh.field.setAsBackgroundMesh(field)
 
-        # Add the final point
-        x0, x1 = segment.xy[0]
-        y0, y1 = segment.xy[1]
+            # Generate mesh
+            gmsh.model.mesh.generate(1)
+            gmsh.model.mesh.removeDuplicateNodes()
 
-        tag = gmsh.model.geo.addPoint(
-            y1, 0, 0, self.photonicdevice.resolutions_charge[name]["resolution"]
-        )
+            _, node_coords, _ = gmsh.model.mesh.getNodes()
 
-        point_tags.append(tag)
+            self.mesh = np.sort(node_coords.reshape(-1, 3)[:, 0])
 
-        # Add the lines
-        for i in range(len(point_tags) - 1):
-            gmsh.model.geo.addLine(point_tags[i], point_tags[i + 1])
-
-        gmsh.model.geo.synchronize()
-
-        gmsh.model.mesh.generate(1)
-        gmsh.model.mesh.removeDuplicateNodes()
-
-        node_tags, node_coords, _ = gmsh.model.mesh.getNodes()
-        node_coords = node_coords.reshape(-1, 3)[:, 0]  # only x-coordinates
-
-        node_coords = sorted(node_coords)
-        gmsh.finalize()
-
-        self.mesh = np.asarray(node_coords)
+        finally:
+            gmsh.finalize()
 
     def _select_line(
         self,
@@ -1794,7 +1880,7 @@ class ChargeSimulatorSolcore:
         self.mun = un * 1e4  # Convert from m^2/(V·s) to cm^2/(V·s)
         self.mup = up * 1e4  # Convert from m^2/(V·s) to cm^2/(V·s)
 
-    def transfer_results_to_device(self, dx=0.05, polygons_to_map=None):
+    def transfer_results_to_device(self, polygons_to_map=None):
         """
         Interpolate 1D simulation data onto a new 2D mesh.
 
@@ -1839,29 +1925,29 @@ class ChargeSimulatorSolcore:
         mup_int = []
 
         for i, v in enumerate(self.V):
-            Ec_int_interp = interp1d(y, self.Ec[i], bounds_error=False, fill_value=0)
-            Ev_int_interp = interp1d(y, self.Ev[i], bounds_error=False, fill_value=0)
-            Efn_int_interp = interp1d(y, self.Efn[i], bounds_error=False, fill_value=0)
-            Efp_int_interp = interp1d(y, self.Efp[i], bounds_error=False, fill_value=0)
-            N_int_interp = interp1d(y, self.N[i], bounds_error=False, fill_value=0)
-            P_int_interp = interp1d(y, self.P[i], bounds_error=False, fill_value=0)
-            Efield_int_interp = interp1d(y, self.Efield[i], bounds_error=False, fill_value=0)
-            mun_int_interp = interp1d(y, self.mun[i], bounds_error=False, fill_value=0)
-            mup_int_interp = interp1d(y, self.mup[i], bounds_error=False, fill_value=0)
+            Ec_int_interp = interp1d(y, self.Ec[i], bounds_error=False, fill_value=(self.Ec[i][0], self.Ec[i][-1]))
+            Ev_int_interp = interp1d(y, self.Ev[i], bounds_error=False, fill_value=(self.Ev[i][0], self.Ev[i][-1]))
+            Efn_int_interp = interp1d(y, self.Efn[i], bounds_error=False, fill_value=(self.Efn[i][0], self.Efn[i][-1]))
+            Efp_int_interp = interp1d(y, self.Efp[i], bounds_error=False, fill_value=(self.Efp[i][0], self.Efp[i][-1]))
+            N_int_interp = interp1d(y, self.N[i], bounds_error=False, fill_value=(self.N[i][0], self.N[i][-1]))
+            P_int_interp = interp1d(y, self.P[i], bounds_error=False, fill_value=(self.P[i][0], self.P[i][-1]))
+            Efield_int_interp = interp1d(y, self.Efield[i], bounds_error=False, fill_value=(self.Efield[i][0], self.Efield[i][-1]))
+            mun_int_interp = interp1d(y, self.mun[i], bounds_error=False, fill_value=(self.mun[i][0], self.mun[i][-1]))
+            mup_int_interp = interp1d(y, self.mup[i], bounds_error=False, fill_value=(self.mup[i][0], self.mup[i][-1]))
 
-            Ec_int.append(make_interp(poly_union, Ec_int_interp, reg.eV))
-            Ev_int.append(make_interp(poly_union, Ev_int_interp, reg.eV))
-            Efn_int.append(make_interp(poly_union, Efn_int_interp, reg.eV))
-            Efp_int.append(make_interp(poly_union, Efp_int_interp, reg.eV))
-            N_int.append(make_interp(poly_union, N_int_interp, reg.cm**-3))
-            P_int.append(make_interp(poly_union, P_int_interp, reg.cm**-3))
+            Ec_int.append(make_interp(poly_union, self.simulation_line,Ec_int_interp, reg.eV))
+            Ev_int.append(make_interp(poly_union, self.simulation_line,Ev_int_interp, reg.eV))
+            Efn_int.append(make_interp(poly_union, self.simulation_line,Efn_int_interp, reg.eV))
+            Efp_int.append(make_interp(poly_union, self.simulation_line,Efp_int_interp, reg.eV))
+            N_int.append(make_interp(poly_union, self.simulation_line,N_int_interp, reg.cm**-3))
+            P_int.append(make_interp(poly_union, self.simulation_line,P_int_interp, reg.cm**-3))
             Efield_int.append(
                 make_vector_interp(
-                    poly_union, Efield_int_interp, self.sim_vector_norm, reg.kV / reg.cm
+                    poly_union, Efield_int_interp, self.simulation_line, self.sim_vector_norm, reg.kV / reg.cm
                 )
             )
-            mun_int.append(make_interp(poly_union, mun_int_interp, reg.cm**2 / reg.V / reg.s))
-            mup_int.append(make_interp(poly_union, mup_int_interp, reg.cm**2 / reg.V / reg.s))
+            mun_int.append(make_interp(poly_union, self.simulation_line, mun_int_interp, reg.cm**2 / reg.V / reg.s))
+            mup_int.append(make_interp(poly_union, self.simulation_line, mup_int_interp, reg.cm**2 / reg.V / reg.s))
 
         self.photonicdevice.charge = {
             "Ec": Ec_int,
@@ -2024,12 +2110,18 @@ class ChargeSimulatorSolcore:
 
         if plot_limits:
             for ax in [ax11, ax21, ax31]:
+
+                cumulative_coord = 0
                 for name, segment in self.line_segments.items():
                     x0, x1 = segment.xy[0]
                     y0, y1 = segment.xy[1]
 
-                    ax.plot([y0, y0], [0, 1], "r-", label=f"Segment {name}", alpha=0.2)
-                    ax.plot([y1, y1], [0, 1], "r-", label=f"Segment {name}", alpha=0.2)
+                    length = np.sqrt((x1 - x0)**2 + (y1 - y0)**2)
+
+                    ax.plot([cumulative_coord, cumulative_coord], [0, 1], "r-", label=f"Segment {name}", alpha=0.2)
+                    ax.plot([cumulative_coord + length, cumulative_coord + length], [0, 1], "r-", label=f"Segment {name}", alpha=0.2)
+
+                    cumulative_coord += length
 
         ax1.set_ylabel("Energy (eV)")
         ax1.grid(True, alpha=0.3)
@@ -2084,27 +2176,33 @@ class ChargeSimulatorSolcore:
         fig, ax = plt.subplots(figsize=(10, 5))
         ax1 = ax.twinx()
 
-        y0_min = self.simulation_line.xy[1][0]
-        y0_max = self.simulation_line.xy[1][1]
+        start = 0
+        end = self.simulation_line.length
 
+        cum_coord_1d = 0
         for name, segment in self.line_segments.items():
             x0, x1 = segment.xy[0]
             y0, y1 = segment.xy[1]
 
-            ax.plot([y0, y0], [0, 1], "r-", label=f"Segment {name}")
-            ax.plot([y1, y1], [0, 1], "r-", label=f"Segment {name}")
+            length = np.sqrt((x1 - x0)**2 + (y1 - y0)**2)
 
-            ax.text(y0, 0.5, f"{name} start", rotation=90, verticalalignment="center")
+            ax.plot([cum_coord_1d, cum_coord_1d], [0, 1], "r-", label=f"Segment {name}")
+            ax.plot([cum_coord_1d + length, cum_coord_1d + length], [0, 1], "r-", label=f"Segment {name}")
+
+            ax.text(cum_coord_1d + length / 2, 0.5, f"{name}", rotation=90, verticalalignment="center")
+
+            cum_coord_1d += length
 
         ax1.plot(
-            np.linspace(y0_min, y0_max, len(self.mesh)),
-            self.junction.mesh,
+            (self.junction.mesh[1:]+self.junction.mesh[:-1])/2/1e-6,
+            (self.junction.mesh[1:]-self.junction.mesh[:-1])/1e-6,
             marker="o",
             label="Mesh points",
         )
 
-        ax.set_ylabel("Mesh point")
+        # ax.set_ylabel("Mesh point")
         ax.set_xlabel("Real space (um)")
+        ax1.set_ylabel("mesh spacing (um)")
 
         return fig, ax
 
