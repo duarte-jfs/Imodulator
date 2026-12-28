@@ -513,7 +513,7 @@ def test_electro_optic_pipeline():
         bias_start_stop_step=[0, 6, 2],
     )
     charge.solve_PDD(verbose=False, tol=1e-6, max_iter=1000, smooth_output=False)
-    charge.transfer_results_to_device(dx=0.01)
+    charge.transfer_results_to_device()
 
     voltages = np.asarray(eopm.device.charge["V"])
     assert len(voltages) == 2, f"expected a 2-point bias sweep, got {voltages}"
