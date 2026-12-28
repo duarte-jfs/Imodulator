@@ -1,0 +1,673 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Material properties of InP and InGaAsP &mdash; Imodulator 1.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/nbsphinx-code-cells.css?v=2aa19091" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=fc837d61"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Building a PhotonicDevice" href="../building_photonic_device/building_photonic_device.html" />
+    <link rel="prev" title="ElectroOpticalSimulator" href="../../ElectroOpticalSimulators/ElectroOpticalSimulator.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Imodulator
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Main:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../install.html">Install</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../install.html#using-uv-recommended">Using uv (recommended)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../install.html#reproducible-installs-with-uv-lock">Reproducible installs with uv.lock</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../install.html#reproducible-environment-with-nix-flake">Reproducible environment with Nix (flake)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../install.html#optional-extras">Optional extras</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../install.html#installing-from-source">Installing from source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../install.html#configuring-nextnano-and-lumerical-paths">Configuring nextnano and Lumerical paths</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../install.html#step-1-find-where-the-file-goes">Step 1 — find where the file goes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../install.html#step-2-copy-the-template">Step 2 — copy the template</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../install.html#step-3-fill-in-the-paths">Step 3 — fill in the paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../install.html#step-4-check-it-worked">Step 4 — check it worked</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../PhotonicPolygon.html">Photonic Polygons</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.SemiconductorPolygon"><code class="docutils literal notranslate"><span class="pre">SemiconductorPolygon</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.SemiconductorPolygon.polygon"><code class="docutils literal notranslate"><span class="pre">SemiconductorPolygon.polygon</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.SemiconductorPolygon.name"><code class="docutils literal notranslate"><span class="pre">SemiconductorPolygon.name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.SemiconductorPolygon.optical_material"><code class="docutils literal notranslate"><span class="pre">SemiconductorPolygon.optical_material</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.SemiconductorPolygon.rf_eps"><code class="docutils literal notranslate"><span class="pre">SemiconductorPolygon.rf_eps</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.SemiconductorPolygon.electro_optic_module"><code class="docutils literal notranslate"><span class="pre">SemiconductorPolygon.electro_optic_module</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.SemiconductorPolygon.electro_optic_module_kwargs"><code class="docutils literal notranslate"><span class="pre">SemiconductorPolygon.electro_optic_module_kwargs</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.SemiconductorPolygon.calculate_current"><code class="docutils literal notranslate"><span class="pre">SemiconductorPolygon.calculate_current</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.SemiconductorPolygon.d_buffer_current"><code class="docutils literal notranslate"><span class="pre">SemiconductorPolygon.d_buffer_current</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.SemiconductorPolygon.eo_mesh_settings"><code class="docutils literal notranslate"><span class="pre">SemiconductorPolygon.eo_mesh_settings</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.SemiconductorPolygon.rf_mesh_settings"><code class="docutils literal notranslate"><span class="pre">SemiconductorPolygon.rf_mesh_settings</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.SemiconductorPolygon.optical_mesh_settings"><code class="docutils literal notranslate"><span class="pre">SemiconductorPolygon.optical_mesh_settings</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.SemiconductorPolygon.charge_transport_simulator_kwargs"><code class="docutils literal notranslate"><span class="pre">SemiconductorPolygon.charge_transport_simulator_kwargs</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.MetalPolygon"><code class="docutils literal notranslate"><span class="pre">MetalPolygon</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.MetalPolygon.polygon"><code class="docutils literal notranslate"><span class="pre">MetalPolygon.polygon</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.MetalPolygon.name"><code class="docutils literal notranslate"><span class="pre">MetalPolygon.name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.MetalPolygon.optical_material"><code class="docutils literal notranslate"><span class="pre">MetalPolygon.optical_material</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.MetalPolygon.rf_eps"><code class="docutils literal notranslate"><span class="pre">MetalPolygon.rf_eps</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.MetalPolygon.calculate_current"><code class="docutils literal notranslate"><span class="pre">MetalPolygon.calculate_current</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.MetalPolygon.d_buffer_current"><code class="docutils literal notranslate"><span class="pre">MetalPolygon.d_buffer_current</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.MetalPolygon.eo_mesh_settings"><code class="docutils literal notranslate"><span class="pre">MetalPolygon.eo_mesh_settings</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.MetalPolygon.rf_mesh_settings"><code class="docutils literal notranslate"><span class="pre">MetalPolygon.rf_mesh_settings</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.MetalPolygon.optical_mesh_settings"><code class="docutils literal notranslate"><span class="pre">MetalPolygon.optical_mesh_settings</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.MetalPolygon.charge_transport_simulator_kwargs"><code class="docutils literal notranslate"><span class="pre">MetalPolygon.charge_transport_simulator_kwargs</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.InsulatorPolygon"><code class="docutils literal notranslate"><span class="pre">InsulatorPolygon</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.InsulatorPolygon.polygon"><code class="docutils literal notranslate"><span class="pre">InsulatorPolygon.polygon</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.InsulatorPolygon.name"><code class="docutils literal notranslate"><span class="pre">InsulatorPolygon.name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.InsulatorPolygon.optical_material"><code class="docutils literal notranslate"><span class="pre">InsulatorPolygon.optical_material</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.InsulatorPolygon.rf_eps"><code class="docutils literal notranslate"><span class="pre">InsulatorPolygon.rf_eps</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.InsulatorPolygon.electro_optic_module"><code class="docutils literal notranslate"><span class="pre">InsulatorPolygon.electro_optic_module</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.InsulatorPolygon.eo_mesh_settings"><code class="docutils literal notranslate"><span class="pre">InsulatorPolygon.eo_mesh_settings</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.InsulatorPolygon.rf_mesh_settings"><code class="docutils literal notranslate"><span class="pre">InsulatorPolygon.rf_mesh_settings</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.InsulatorPolygon.optical_mesh_settings"><code class="docutils literal notranslate"><span class="pre">InsulatorPolygon.optical_mesh_settings</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.InsulatorPolygon.charge_transport_simulator_kwargs"><code class="docutils literal notranslate"><span class="pre">InsulatorPolygon.charge_transport_simulator_kwargs</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.InsulatorPolygon.calculate_current"><code class="docutils literal notranslate"><span class="pre">InsulatorPolygon.calculate_current</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicPolygon.html#imodulator.PhotonicPolygon.InsulatorPolygon.d_buffer_current"><code class="docutils literal notranslate"><span class="pre">InsulatorPolygon.d_buffer_current</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../PhotonicDevice.html">Photonic Device</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../PhotonicDevice.html#imodulator.PhotonicDevice.PhotonicDevice"><code class="docutils literal notranslate"><span class="pre">PhotonicDevice</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicDevice.html#imodulator.PhotonicDevice.PhotonicDevice.__init__"><code class="docutils literal notranslate"><span class="pre">PhotonicDevice.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PhotonicDevice.html#imodulator.PhotonicDevice.PhotonicDevice.plot_polygons"><code class="docutils literal notranslate"><span class="pre">PhotonicDevice.plot_polygons()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../PhotonicDevice.html#references">References</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Charge-transport simulators</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../ChargeSimulators/ChargeSimulatorNN.html">ChargeSimulatorNN</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ChargeSimulators/ChargeSimulatorSolcore.html">ChargeSimulatorSolcore</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">RF mode solvers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../RFSimulators/RFSimulatorFEMWELL.html">RFSimulatorFEMWELL</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Optical mode solvers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../OpticalSimulators/OpticalSimulatorFEMWELL.html">OpticalSimulatorFEMWELL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../OpticalSimulators/OpticalSimulatorMODE.html">OpticalSimulatorMODE</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Electro Optical models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../ElectroOpticalModels/InGaAsPElectroOpticalModel.html">InGaAsPElectroOpticalModel</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Electro-optic simulators</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../ElectroOpticalSimulators/ElectroOpticalSimulator.html">ElectroOpticalSimulator</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Material properties of InP and InGaAsP</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#Composition-and-bandgap">Composition and bandgap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#Optical-refractive-index">Optical refractive index</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Band-edge-absorption">Band-edge absorption</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#Doping">Doping</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Bandgap-narrowing">Bandgap narrowing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Mobility-and-conductivity">Mobility and conductivity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Example:-typical-modulator-layers">Example: typical modulator layers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#Parameters-for-the-charge-simulators">Parameters for the charge simulators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#References">References</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../building_photonic_device/building_photonic_device.html">Building a PhotonicDevice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../optical_simulation_femwell/optical_simulation_femwell.html">Optical simulation with FEMWELL</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../optical_simulation_femwell/optical_simulation_femwell.html#Mesh-refinement">Mesh refinement</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../poisson_drift_diffusion_solcore/poisson_drift_diffusion_solcore.html">Solving the poisson-drift-diffusion equation with Solcore</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html">Graded alloys with ChargeSimulatorNN</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html#Charge-transport-inputs-for-ChargeSimulatorNN">Charge-transport inputs for ChargeSimulatorNN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html#The-device">The device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html#Create-the-simulators">Create the simulators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html#The-nextnano-input-file">The nextnano input file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html#Run-nextnano">Run nextnano</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html#Check-the-composition">Check the composition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html#Compare-the-abrupt-and-the-graded-interface">Compare the abrupt and the graded interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html#Transfer-the-results-to-the-device">Transfer the results to the device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html#Grading-the-optics-and-the-electro-optic-model-too">Grading the optics and the electro-optic model too</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html#Summary">Summary</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../rf_simulation/rf_simulation.html">RF simulation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../rf_simulation/rf_simulation.html#Mesh-refinement">Mesh refinement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rf_simulation/rf_simulation.html#Using-a-symmetry-plane">Using a symmetry plane</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rf_simulation/rf_simulation.html#Frequency-sweep">Frequency sweep</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../rf_simulation_charge_transport/rf_simulation_charge_transport.html">RF simulation with charge transport data</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../rf_simulation_charge_transport/rf_simulation_charge_transport.html#Solving-the-poisson-drift-diffusion-equation">Solving the poisson-drift-diffusion equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rf_simulation_charge_transport/rf_simulation_charge_transport.html#Solving-the-RF-mode">Solving the RF mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rf_simulation_charge_transport/rf_simulation_charge_transport.html#Frequency-sweep">Frequency sweep</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rf_simulation_charge_transport/rf_simulation_charge_transport.html#Voltage-sweep">Voltage sweep</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../dc_electro_optical/dc_electro_optical.html">DC electro-optical modulation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../dc_electro_optical/dc_electro_optical.html#Find-the-optical-mode">Find the optical mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dc_electro_optical/dc_electro_optical.html#Solve-the-charge-transport-equations">Solve the charge transport equations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dc_electro_optical/dc_electro_optical.html#Calculate-the-electro-optic-response">Calculate the electro optic response</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../dc_2d_electro_optical/dc_2d_electro_optical.html">DC electro-optical modulation with a 2D charge solver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../dc_2d_electro_optical/dc_2d_electro_optical.html#Find-the-optical-mode-with-Lumerical-MODE">Find the optical mode with Lumerical MODE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dc_2d_electro_optical/dc_2d_electro_optical.html#Solve-the-charge-transport-equations-in-2D">Solve the charge transport equations in 2D</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../dc_2d_electro_optical/dc_2d_electro_optical.html#2D-results">2D results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dc_2d_electro_optical/dc_2d_electro_optical.html#Cuts-along-a-line">Cuts along a line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dc_2d_electro_optical/dc_2d_electro_optical.html#Transfer-the-results-to-the-device">Transfer the results to the device</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../dc_2d_electro_optical/dc_2d_electro_optical.html#Calculate-the-electro-optic-response">Calculate the electro optic response</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../polarization_converter/polarization_converter.html">Active polarization controller</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../polarization_converter/polarization_converter.html#Phase-matching-condition">Phase matching condition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polarization_converter/polarization_converter.html#Solving-the-PDD">Solving the PDD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polarization_converter/polarization_converter.html#Calculate-the-electro-optic-response">Calculate the electro-optic response</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../lateral_pin_diode/lateral_pin_diode.html">Lateral PIN diode</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Benchmarks</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Benchmarks/Maat_2001/EO_simulation.html">Maat 2001</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Benchmarks/Maat_2001/Kerr_real_part.html">Real part of the Franz Keldysh effect</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Imodulator</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Material properties of InP and InGaAsP</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/Tutorials/material_properties/material_properties.ipynb.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="Material-properties-of-InP-and-InGaAsP">
+<h1>Material properties of InP and InGaAsP<a class="headerlink" href="#Material-properties-of-InP-and-InGaAsP" title="Link to this heading"></a></h1>
+<p>This notebook shows the InP / InGaAsP material data available in <code class="docutils literal notranslate"><span class="pre">imodulator</span></code> and how it changes with composition, wavelength and doping.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Source</p></th>
+<th class="head"><p>Gives</p></th>
+<th class="head"><p>Used in</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">openbandparams</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(E_g\)</span>, <span class="math notranslate nohighlight">\(\chi\)</span>, <span class="math notranslate nohighlight">\(\varepsilon\)</span>, effective masses, <span class="math notranslate nohighlight">\(n\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">optical_material</span></code> / <code class="docutils literal notranslate"><span class="pre">rf_eps</span></code> in the tutorials, charge simulators</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">imodulator.utils.n_InGaAsP</span></code>, <code class="docutils literal notranslate"><span class="pre">p_InGaAsP</span></code></p></td>
+<td><p>mobility, bandgap narrowing, optical <span class="math notranslate nohighlight">\(\varepsilon\)</span></p></td>
+<td><p>charge simulators, EO models</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">imodulator.utils.get_n</span></code></p></td>
+<td><p>complex index</p></td>
+<td><p>background index of the EO models</p></td>
+</tr>
+</tbody>
+</table>
+<p>The alloy is <span class="math notranslate nohighlight">\(\mathrm{In_{1-x}Ga_xAs_yP_{1-y}}\)</span> lattice-matched to InP, with <span class="math notranslate nohighlight">\(x = y/(2.2020 - 0.0659\,y)\)</span>. <span class="math notranslate nohighlight">\(y=0\)</span> is InP and <span class="math notranslate nohighlight">\(y=1\)</span> is <span class="math notranslate nohighlight">\(\mathrm{In_{0.53}Ga_{0.47}As}\)</span>.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">openbandparams</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">obp</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">imodulator.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_n</span><span class="p">,</span> <span class="n">n_InGaAsP</span><span class="p">,</span> <span class="n">p_InGaAsP</span>
+
+<span class="o">%</span><span class="n">matplotlib</span> <span class="n">inline</span>
+
+<span class="c1"># The optical models return NaN outside their validity range (e.g. above the bandgap).</span>
+<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">&quot;ignore&quot;</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">RuntimeWarning</span><span class="p">)</span>
+
+<span class="n">T</span> <span class="o">=</span> <span class="mi">300</span>  <span class="c1"># K</span>
+</pre></div>
+</div>
+</div>
+<section id="Composition-and-bandgap">
+<h2>Composition and bandgap<a class="headerlink" href="#Composition-and-bandgap" title="Link to this heading"></a></h2>
+<p>InGaAsP layers are named by their bandgap wavelength: Q1.25 has <span class="math notranslate nohighlight">\(\lambda_g = 1.25\,\mu m\)</span>. <code class="docutils literal notranslate"><span class="pre">y_of_Q</span></code> inverts the bandgap used in <code class="docutils literal notranslate"><span class="pre">imodulator.utils</span></code>, <span class="math notranslate nohighlight">\(E_g = 1.35 - 0.72y + 0.12y^2\)</span> eV.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">y_of_Q</span><span class="p">(</span><span class="n">lambda_g</span><span class="p">):</span>
+    <span class="c1"># As fraction y for a bandgap wavelength lambda_g in um</span>
+    <span class="n">Eg</span> <span class="o">=</span> <span class="mf">1.2398</span> <span class="o">/</span> <span class="n">lambda_g</span>
+    <span class="k">return</span> <span class="p">(</span><span class="mf">0.72</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">0.72</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="mi">4</span> <span class="o">*</span> <span class="mf">0.12</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.35</span> <span class="o">-</span> <span class="n">Eg</span><span class="p">)))</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="mf">0.12</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">obp_material</span><span class="p">(</span><span class="n">y</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">obp</span><span class="o">.</span><span class="n">GaInPAs</span><span class="p">(</span><span class="n">T</span><span class="o">=</span><span class="n">T</span><span class="p">,</span> <span class="n">As</span><span class="o">=</span><span class="n">y</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="n">obp</span><span class="o">.</span><span class="n">InP</span><span class="o">.</span><span class="n">a</span><span class="p">())</span>
+
+
+<span class="n">alloys</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;InP&quot;</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span> <span class="s2">&quot;Q1.06&quot;</span><span class="p">:</span> <span class="n">y_of_Q</span><span class="p">(</span><span class="mf">1.06</span><span class="p">),</span> <span class="s2">&quot;Q1.25&quot;</span><span class="p">:</span> <span class="n">y_of_Q</span><span class="p">(</span><span class="mf">1.25</span><span class="p">),</span> <span class="s2">&quot;InGaAs&quot;</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">}</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39;&#39;</span><span class="si">:</span><span class="s2">8s</span><span class="si">}{</span><span class="s1">&#39;y&#39;</span><span class="si">:</span><span class="s2">&gt;7s</span><span class="si">}{</span><span class="s1">&#39;x&#39;</span><span class="si">:</span><span class="s2">&gt;7s</span><span class="si">}{</span><span class="s1">&#39;Eg utils&#39;</span><span class="si">:</span><span class="s2">&gt;10s</span><span class="si">}{</span><span class="s1">&#39;Eg obp&#39;</span><span class="si">:</span><span class="s2">&gt;9s</span><span class="si">}{</span><span class="s1">&#39;λg (µm)&#39;</span><span class="si">:</span><span class="s2">&gt;9s</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">alloys</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">n_InGaAsP</span><span class="p">(</span><span class="mf">1e15</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mi">1550</span><span class="p">)</span>
+    <span class="n">Eg</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">get_bandgap</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;none&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span>
+    <span class="nb">print</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">8s</span><span class="si">}{</span><span class="n">y</span><span class="si">:</span><span class="s2">7.3f</span><span class="si">}{</span><span class="n">model</span><span class="o">.</span><span class="n">x</span><span class="si">:</span><span class="s2">7.3f</span><span class="si">}{</span><span class="n">Eg</span><span class="si">:</span><span class="s2">10.3f</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">obp_material</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="o">.</span><span class="n">Eg</span><span class="p">(</span><span class="n">T</span><span class="o">=</span><span class="n">T</span><span class="p">)</span><span class="si">:</span><span class="s2">9.3f</span><span class="si">}{</span><span class="mf">1.2398</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">Eg</span><span class="si">:</span><span class="s2">9.3f</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+              y      x  Eg utils   Eg obp  λg (µm)
+InP       0.000  0.000     1.350    1.353    0.918
+Q1.06     0.262  0.120     1.170    1.165    1.060
+Q1.25     0.547  0.253     0.992    0.980    1.250
+InGaAs    1.000  0.468     0.750    0.733    1.653
+</pre></div></div>
+</div>
+</section>
+<section id="Optical-refractive-index">
+<h2>Optical refractive index<a class="headerlink" href="#Optical-refractive-index" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">openbandparams</span></code>: Adachi model. The photon energy defaults to <code class="docutils literal notranslate"><span class="pre">E0=0.8</span></code> eV (1550 nm), so pass <code class="docutils literal notranslate"><span class="pre">E0</span></code> to change the wavelength.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">n_InGaAsP.get_eps_s</span></code>: modified single-oscillator model (Fiedler &amp; Schlachetzki). NaN above the bandgap.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_n</span></code>: fit of Seifert &amp; Runge.</p></li>
+</ul>
+<p>All three hold only below the bandgap, so the sweep starts at 1300 nm (Q1.25 absorbs below ~1.26 µm). Colour is the alloy, line style the model.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">wl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">1300</span><span class="p">,</span> <span class="mi">1700</span><span class="p">,</span> <span class="mi">201</span><span class="p">)</span>  <span class="c1"># nm</span>
+<span class="n">E</span> <span class="o">=</span> <span class="mf">1239.84</span> <span class="o">/</span> <span class="n">wl</span>  <span class="c1"># eV</span>
+<span class="n">styles</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;obp&quot;</span><span class="p">:</span> <span class="s2">&quot;-&quot;</span><span class="p">,</span> <span class="s2">&quot;Fiedler&quot;</span><span class="p">:</span> <span class="s2">&quot;--&quot;</span><span class="p">,</span> <span class="s2">&quot;Seifert&quot;</span><span class="p">:</span> <span class="s2">&quot;:&quot;</span><span class="p">}</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">color</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">([</span><span class="s2">&quot;C0&quot;</span><span class="p">,</span> <span class="s2">&quot;C1&quot;</span><span class="p">,</span> <span class="s2">&quot;C2&quot;</span><span class="p">],</span> <span class="p">[</span><span class="s2">&quot;InP&quot;</span><span class="p">,</span> <span class="s2">&quot;Q1.06&quot;</span><span class="p">,</span> <span class="s2">&quot;Q1.25&quot;</span><span class="p">]):</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">alloys</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">n_InGaAsP</span><span class="p">(</span><span class="mf">1e15</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mi">1550</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;obp&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">obp_material</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="o">.</span><span class="n">refractive_index</span><span class="p">(</span><span class="n">T</span><span class="o">=</span><span class="n">T</span><span class="p">,</span> <span class="n">E0</span><span class="o">=</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="n">real</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">E</span><span class="p">],</span>
+        <span class="s2">&quot;Fiedler&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">get_eps_s</span><span class="p">(</span><span class="n">wl</span><span class="o">=</span><span class="n">wl</span> <span class="o">*</span> <span class="n">model</span><span class="o">.</span><span class="n">reg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span><span class="p">),</span>
+        <span class="s2">&quot;Seifert&quot;</span><span class="p">:</span> <span class="n">get_n</span><span class="p">(</span><span class="n">E</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">y</span><span class="p">)</span><span class="o">.</span><span class="n">real</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="k">for</span> <span class="n">source</span><span class="p">,</span> <span class="n">ls</span> <span class="ow">in</span> <span class="n">styles</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">wl</span><span class="p">,</span> <span class="n">n</span><span class="p">[</span><span class="n">source</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="n">ls</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;Wavelength (nm)&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Refractive index n&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">ncol</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/Tutorials_material_properties_material_properties_5_0.png" src="../../_images/Tutorials_material_properties_material_properties_5_0.png" />
+</div>
+</div>
+<p>The index at 1550 nm sets the core/cladding contrast of a waveguide.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ys</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="mi">76</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">n_InGaAsP</span><span class="p">(</span><span class="mf">1e15</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1550</span><span class="p">)</span>
+<span class="n">n_1550</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;obp&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">obp_material</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="o">.</span><span class="n">refractive_index</span><span class="p">(</span><span class="n">T</span><span class="o">=</span><span class="n">T</span><span class="p">,</span> <span class="n">E0</span><span class="o">=</span><span class="mf">1239.84</span> <span class="o">/</span> <span class="mi">1550</span><span class="p">)</span><span class="o">.</span><span class="n">real</span> <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">ys</span><span class="p">],</span>
+    <span class="s2">&quot;Fiedler&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">get_eps_s</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="n">ys</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span><span class="p">),</span>
+    <span class="s2">&quot;Seifert&quot;</span><span class="p">:</span> <span class="n">get_n</span><span class="p">(</span><span class="mf">1239.84</span> <span class="o">/</span> <span class="mi">1550</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">ys</span><span class="p">)</span><span class="o">.</span><span class="n">real</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">source</span><span class="p">,</span> <span class="n">ls</span> <span class="ow">in</span> <span class="n">styles</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ys</span><span class="p">,</span> <span class="n">n_1550</span><span class="p">[</span><span class="n">source</span><span class="p">],</span> <span class="s2">&quot;k&quot;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="n">ls</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">source</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;As fraction y&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;n at 1550 nm&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;InP&quot;</span><span class="p">,</span> <span class="s2">&quot;Q1.25&quot;</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: n(1550 nm) = </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">alloys</span><span class="p">[</span><span class="n">name</span><span class="p">],</span><span class="w"> </span><span class="n">ys</span><span class="p">,</span><span class="w"> </span><span class="n">n_1550</span><span class="p">[</span><span class="s1">&#39;obp&#39;</span><span class="p">])</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> (obp)&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/Tutorials_material_properties_material_properties_7_0.png" src="../../_images/Tutorials_material_properties_material_properties_7_0.png" />
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+InP: n(1550 nm) = 3.1662 (obp)
+Q1.25: n(1550 nm) = 3.3951 (obp)
+</pre></div></div>
+</div>
+<section id="Band-edge-absorption">
+<h3>Band-edge absorption<a class="headerlink" href="#Band-edge-absorption" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">get_alpha_sqrt</span></code> is the band-to-band absorption <span class="math notranslate nohighlight">\(\alpha \propto \sqrt{E - E_g}/E\)</span> used by <code class="docutils literal notranslate"><span class="pre">get_broadband_index</span></code>. It is zero below the bandgap (no Urbach tail).</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">wl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">900</span><span class="p">,</span> <span class="mi">1700</span><span class="p">,</span> <span class="mi">401</span><span class="p">)</span>  <span class="c1"># nm</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">alloys</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">n_InGaAsP</span><span class="p">(</span><span class="mf">1e15</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mi">1550</span><span class="p">)</span>
+    <span class="n">alpha</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">get_alpha_sqrt</span><span class="p">(</span><span class="n">E</span><span class="o">=</span><span class="mf">1239.84</span> <span class="o">/</span> <span class="n">wl</span> <span class="o">*</span> <span class="n">model</span><span class="o">.</span><span class="n">reg</span><span class="o">.</span><span class="n">eV</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">wl</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan_to_num</span><span class="p">(</span><span class="n">alpha</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">set_yscale</span><span class="p">(</span><span class="s2">&quot;log&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mf">1e2</span><span class="p">,</span> <span class="mf">1e5</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;Wavelength (nm)&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;$\alpha$ (cm$^{-1}$)&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/Tutorials_material_properties_material_properties_9_0.png" src="../../_images/Tutorials_material_properties_material_properties_9_0.png" />
+</div>
+</div>
+</section>
+</section>
+<section id="Doping">
+<h2>Doping<a class="headerlink" href="#Doping" title="Link to this heading"></a></h2>
+<section id="Bandgap-narrowing">
+<h3>Bandgap narrowing<a class="headerlink" href="#Bandgap-narrowing" title="Link to this heading"></a></h3>
+<p>Model of Jain et al., with the binary coefficients interpolated over composition. n-type narrows much more than p-type.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">doping</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logspace</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">19</span><span class="p">,</span> <span class="mi">17</span><span class="p">)</span>  <span class="c1"># cm^-3</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">color</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">([</span><span class="s2">&quot;C0&quot;</span><span class="p">,</span> <span class="s2">&quot;C2&quot;</span><span class="p">],</span> <span class="p">[</span><span class="s2">&quot;InP&quot;</span><span class="p">,</span> <span class="s2">&quot;Q1.25&quot;</span><span class="p">]):</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">alloys</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+    <span class="n">n_model</span> <span class="o">=</span> <span class="n">n_InGaAsP</span><span class="p">(</span><span class="mf">1e15</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mi">1550</span><span class="p">)</span>
+    <span class="n">p_model</span> <span class="o">=</span> <span class="n">p_InGaAsP</span><span class="p">(</span><span class="mf">1e15</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mi">1550</span><span class="p">)</span>
+    <span class="n">conc</span> <span class="o">=</span> <span class="n">doping</span> <span class="o">*</span> <span class="n">n_model</span><span class="o">.</span><span class="n">reg</span><span class="o">.</span><span class="n">centimeter</span><span class="o">**-</span><span class="mi">3</span>
+    <span class="n">bgn_n</span> <span class="o">=</span> <span class="n">n_model</span><span class="o">.</span><span class="n">get_bandgap</span><span class="p">(</span><span class="n">N</span><span class="o">=</span><span class="n">conc</span><span class="p">,</span> <span class="n">get_BGN</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">&quot;meV&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span>
+    <span class="n">bgn_p</span> <span class="o">=</span> <span class="n">p_model</span><span class="o">.</span><span class="n">get_bandgap</span><span class="p">(</span><span class="n">P</span><span class="o">=</span><span class="n">doping</span> <span class="o">*</span> <span class="n">p_model</span><span class="o">.</span><span class="n">reg</span><span class="o">.</span><span class="n">centimeter</span><span class="o">**-</span><span class="mi">3</span><span class="p">,</span> <span class="n">get_BGN</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">doping</span><span class="p">,</span> <span class="n">bgn_n</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;n-</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">doping</span><span class="p">,</span> <span class="n">bgn_p</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">&quot;meV&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">&quot;--&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;p-</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xscale</span><span class="p">(</span><span class="s2">&quot;log&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;Doping (cm$^{-3}$)&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;$\Delta E_g$ (meV)&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/Tutorials_material_properties_material_properties_11_0.png" src="../../_images/Tutorials_material_properties_material_properties_11_0.png" />
+</div>
+</div>
+</section>
+<section id="Mobility-and-conductivity">
+<h3>Mobility and conductivity<a class="headerlink" href="#Mobility-and-conductivity" title="Link to this heading"></a></h3>
+<p>Mobility follows Sotoodeh et al. (Caughey–Thomas form, interpolated over composition). Every model computes <code class="docutils literal notranslate"><span class="pre">mue</span></code> and <code class="docutils literal notranslate"><span class="pre">muh</span></code> at creation from its majority doping and the minority density <span class="math notranslate nohighlight">\(n_i^2/N\)</span>.</p>
+<p>Conductivity is</p>
+<div class="math notranslate nohighlight">
+\[\sigma = q\,(N\mu_n + P\mu_p),\]</div>
+<p>the same expression <code class="docutils literal notranslate"><span class="pre">RFSimulator</span></code> uses with the charge-transport data.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">conductivity</span><span class="p">(</span><span class="n">model</span><span class="p">):</span>
+    <span class="n">sigma</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">e</span> <span class="o">*</span> <span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">N</span> <span class="o">*</span> <span class="n">model</span><span class="o">.</span><span class="n">mue</span> <span class="o">+</span> <span class="n">model</span><span class="o">.</span><span class="n">P</span> <span class="o">*</span> <span class="n">model</span><span class="o">.</span><span class="n">muh</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">sigma</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">&quot;S/m&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span>
+
+
+<span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">ax_mu</span><span class="p">,</span> <span class="n">ax_sigma</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">color</span><span class="p">,</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">([</span><span class="s2">&quot;C0&quot;</span><span class="p">,</span> <span class="s2">&quot;C1&quot;</span><span class="p">,</span> <span class="s2">&quot;C2&quot;</span><span class="p">,</span> <span class="s2">&quot;C3&quot;</span><span class="p">],</span> <span class="n">alloys</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+    <span class="n">n_models</span> <span class="o">=</span> <span class="p">[</span><span class="n">n_InGaAsP</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mi">1550</span><span class="p">)</span> <span class="k">for</span> <span class="n">N</span> <span class="ow">in</span> <span class="n">doping</span><span class="p">]</span>
+    <span class="n">p_models</span> <span class="o">=</span> <span class="p">[</span><span class="n">p_InGaAsP</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mi">1550</span><span class="p">)</span> <span class="k">for</span> <span class="n">P</span> <span class="ow">in</span> <span class="n">doping</span><span class="p">]</span>
+
+    <span class="n">ax_mu</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">doping</span><span class="p">,</span> <span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">mue</span><span class="o">.</span><span class="n">magnitude</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">n_models</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">ax_mu</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">doping</span><span class="p">,</span> <span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">muh</span><span class="o">.</span><span class="n">magnitude</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">p_models</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">&quot;--&quot;</span><span class="p">)</span>
+    <span class="n">ax_sigma</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">doping</span><span class="p">,</span> <span class="p">[</span><span class="n">conductivity</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">n_models</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">)</span>
+    <span class="n">ax_sigma</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">doping</span><span class="p">,</span> <span class="p">[</span><span class="n">conductivity</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">p_models</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">&quot;--&quot;</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="p">(</span><span class="n">ax_mu</span><span class="p">,</span> <span class="n">ax_sigma</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xscale</span><span class="p">(</span><span class="s2">&quot;log&quot;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_yscale</span><span class="p">(</span><span class="s2">&quot;log&quot;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;Doping (cm$^{-3}$)&quot;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;solid: n-type, dashed: p-type&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+<span class="n">ax_mu</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;Majority mobility (cm$^2$/Vs)&quot;</span><span class="p">)</span>
+<span class="n">ax_sigma</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;Conductivity $\sigma$ (S/m)&quot;</span><span class="p">)</span>
+<span class="n">ax_mu</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">&quot;lower left&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/Tutorials_material_properties_material_properties_13_0.png" src="../../_images/Tutorials_material_properties_material_properties_13_0.png" />
+</div>
+</div>
+<p>Mobility drops with doping, so <span class="math notranslate nohighlight">\(\sigma\)</span> grows slower than linearly. Hole mobility is ~30× lower than electron mobility, so the p side dominates series resistance and RF loss.</p>
+</section>
+<section id="Example:-typical-modulator-layers">
+<h3>Example: typical modulator layers<a class="headerlink" href="#Example:-typical-modulator-layers" title="Link to this heading"></a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">layers</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="s2">&quot;n-InP contact&quot;</span><span class="p">,</span> <span class="n">n_InGaAsP</span><span class="p">,</span> <span class="mf">1e18</span><span class="p">,</span> <span class="n">alloys</span><span class="p">[</span><span class="s2">&quot;InP&quot;</span><span class="p">]),</span>
+    <span class="p">(</span><span class="s2">&quot;p-InP cladding&quot;</span><span class="p">,</span> <span class="n">p_InGaAsP</span><span class="p">,</span> <span class="mf">1e18</span><span class="p">,</span> <span class="n">alloys</span><span class="p">[</span><span class="s2">&quot;InP&quot;</span><span class="p">]),</span>
+    <span class="p">(</span><span class="s2">&quot;p-InP near core&quot;</span><span class="p">,</span> <span class="n">p_InGaAsP</span><span class="p">,</span> <span class="mf">1e17</span><span class="p">,</span> <span class="n">alloys</span><span class="p">[</span><span class="s2">&quot;InP&quot;</span><span class="p">]),</span>
+    <span class="p">(</span><span class="s2">&quot;p-InGaAs contact&quot;</span><span class="p">,</span> <span class="n">p_InGaAsP</span><span class="p">,</span> <span class="mf">1e19</span><span class="p">,</span> <span class="n">alloys</span><span class="p">[</span><span class="s2">&quot;InGaAs&quot;</span><span class="p">]),</span>
+    <span class="p">(</span><span class="s2">&quot;n.i.d. Q1.25 core&quot;</span><span class="p">,</span> <span class="n">n_InGaAsP</span><span class="p">,</span> <span class="mf">1e16</span><span class="p">,</span> <span class="n">alloys</span><span class="p">[</span><span class="s2">&quot;Q1.25&quot;</span><span class="p">]),</span>
+<span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39;layer&#39;</span><span class="si">:</span><span class="s2">20s</span><span class="si">}{</span><span class="s1">&#39;doping&#39;</span><span class="si">:</span><span class="s2">&gt;10s</span><span class="si">}{</span><span class="s1">&#39;µ (cm²/Vs)&#39;</span><span class="si">:</span><span class="s2">&gt;12s</span><span class="si">}{</span><span class="s1">&#39;σ (S/m)&#39;</span><span class="si">:</span><span class="s2">&gt;11s</span><span class="si">}{</span><span class="s1">&#39;ρ (Ω·cm)&#39;</span><span class="si">:</span><span class="s2">&gt;11s</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">Model</span><span class="p">,</span> <span class="n">doping_cm3</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">layers</span><span class="p">:</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="n">doping_cm3</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mi">1550</span><span class="p">)</span>
+    <span class="n">mu</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">mue</span> <span class="k">if</span> <span class="n">Model</span> <span class="ow">is</span> <span class="n">n_InGaAsP</span> <span class="k">else</span> <span class="n">model</span><span class="o">.</span><span class="n">muh</span>
+    <span class="n">sigma</span> <span class="o">=</span> <span class="n">conductivity</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">label</span><span class="si">:</span><span class="s2">20s</span><span class="si">}{</span><span class="n">doping_cm3</span><span class="si">:</span><span class="s2">10.0e</span><span class="si">}{</span><span class="n">mu</span><span class="o">.</span><span class="n">magnitude</span><span class="si">:</span><span class="s2">12.0f</span><span class="si">}{</span><span class="n">sigma</span><span class="si">:</span><span class="s2">11.3g</span><span class="si">}{</span><span class="mi">100</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">sigma</span><span class="si">:</span><span class="s2">11.3g</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="n">n_InP</span><span class="p">,</span> <span class="n">p_InP</span> <span class="o">=</span> <span class="n">n_InGaAsP</span><span class="p">(</span><span class="mf">1e18</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1550</span><span class="p">),</span> <span class="n">p_InGaAsP</span><span class="p">(</span><span class="mf">1e18</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1550</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">σ(n-InP) / σ(p-InP) at 1e18 cm^-3: </span><span class="si">{</span><span class="n">conductivity</span><span class="p">(</span><span class="n">n_InP</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">conductivity</span><span class="p">(</span><span class="n">p_InP</span><span class="p">)</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+layer                   doping  µ (cm²/Vs)    σ (S/m)   ρ (Ω·cm)
+n-InP contact            1e+18        2139   3.43e+04    0.00292
+p-InP cladding           1e+18          72   1.16e+03     0.0862
+p-InP near core          1e+17         126        202      0.494
+p-InGaAs contact         1e+19          81    1.3e+04    0.00772
+n.i.d. Q1.25 core        1e+16        4363        699      0.143
+
+σ(n-InP) / σ(p-InP) at 1e18 cm^-3: 30
+</pre></div></div>
+</div>
+</section>
+</section>
+<section id="Parameters-for-the-charge-simulators">
+<h2>Parameters for the charge simulators<a class="headerlink" href="#Parameters-for-the-charge-simulators" title="Link to this heading"></a></h2>
+<p>The charge simulators take band parameters from <code class="docutils literal notranslate"><span class="pre">openbandparams</span></code> and mobilities from <code class="docutils literal notranslate"><span class="pre">imodulator.utils</span></code>.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39;&#39;</span><span class="si">:</span><span class="s2">8s</span><span class="si">}{</span><span class="s1">&#39;Eg (eV)&#39;</span><span class="si">:</span><span class="s2">&gt;9s</span><span class="si">}{</span><span class="s1">&#39;χ (eV)&#39;</span><span class="si">:</span><span class="s2">&gt;8s</span><span class="si">}{</span><span class="s1">&#39;ε_dc&#39;</span><span class="si">:</span><span class="s2">&gt;7s</span><span class="si">}{</span><span class="s1">&#39;ε_inf&#39;</span><span class="si">:</span><span class="s2">&gt;7s</span><span class="si">}{</span><span class="s1">&#39;m_e&#39;</span><span class="si">:</span><span class="s2">&gt;7s</span><span class="si">}{</span><span class="s1">&#39;m_hh&#39;</span><span class="si">:</span><span class="s2">&gt;7s</span><span class="si">}{</span><span class="s1">&#39;m_lh&#39;</span><span class="si">:</span><span class="s2">&gt;7s</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">alloys</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">obp_material</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">8s</span><span class="si">}{</span><span class="n">m</span><span class="o">.</span><span class="n">Eg</span><span class="p">(</span><span class="n">T</span><span class="o">=</span><span class="n">T</span><span class="p">)</span><span class="si">:</span><span class="s2">9.3f</span><span class="si">}{</span><span class="n">m</span><span class="o">.</span><span class="n">electron_affinity</span><span class="p">(</span><span class="n">T</span><span class="o">=</span><span class="n">T</span><span class="p">)</span><span class="si">:</span><span class="s2">8.3f</span><span class="si">}{</span><span class="n">m</span><span class="o">.</span><span class="n">dielectric</span><span class="p">(</span><span class="n">T</span><span class="o">=</span><span class="n">T</span><span class="p">)</span><span class="si">:</span><span class="s2">7.2f</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">m</span><span class="o">.</span><span class="n">dielectric_high_frequency</span><span class="p">(</span><span class="n">T</span><span class="o">=</span><span class="n">T</span><span class="p">)</span><span class="si">:</span><span class="s2">7.2f</span><span class="si">}{</span><span class="n">m</span><span class="o">.</span><span class="n">meff_e_Gamma</span><span class="p">(</span><span class="n">T</span><span class="o">=</span><span class="n">T</span><span class="p">)</span><span class="si">:</span><span class="s2">7.3f</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">m</span><span class="o">.</span><span class="n">meff_hh_100</span><span class="p">(</span><span class="n">T</span><span class="o">=</span><span class="n">T</span><span class="p">)</span><span class="si">:</span><span class="s2">7.3f</span><span class="si">}{</span><span class="n">m</span><span class="o">.</span><span class="n">meff_lh_100</span><span class="p">(</span><span class="n">T</span><span class="o">=</span><span class="n">T</span><span class="p">)</span><span class="si">:</span><span class="s2">7.3f</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+          Eg (eV)  χ (eV)   ε_dc  ε_inf    m_e   m_hh   m_lh
+InP         1.353   4.247  12.30   9.60  0.075  0.606  0.121
+Q1.06       1.165   4.369  12.72  10.17  0.064  0.527  0.105
+Q1.25       0.980   4.456  13.15  10.80  0.053  0.482  0.085
+InGaAs      0.733   4.521  13.80  11.76  0.038  0.465  0.053
+</pre></div></div>
+</div>
+</section>
+<section id="References">
+<h2>References<a class="headerlink" href="#References" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><ol class="upperalpha simple" start="13">
+<li><p>Sotoodeh, A. H. Khalid, A. A. Rezazadeh, J. Appl. Phys. 87, 2890 (2000). <a class="reference external" href="https://doi.org/10.1063/1.372274">https://doi.org/10.1063/1.372274</a></p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="19">
+<li><ol class="upperalpha simple" start="3">
+<li><p>Jain, J. M. McGregor, D. J. Roulston, J. Appl. Phys. 68, 3747 (1990). <a class="reference external" href="https://doi.org/10.1063/1.346291">https://doi.org/10.1063/1.346291</a></p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="6">
+<li><p>Fiedler, A. Schlachetzki, Solid-State Electron. 30, 73 (1987). <a class="reference external" href="https://doi.org/10.1016/0038-1101(87)90032-3">https://doi.org/10.1016/0038-1101(87)90032-3</a></p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="19">
+<li><p>Seifert, P. Runge, Opt. Mater. Express 6, 629 (2016). <a class="reference external" href="https://doi.org/10.1364/OME.6.000629">https://doi.org/10.1364/OME.6.000629</a></p></li>
+</ol>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">openbandparams</span></code>: <a class="reference external" href="https://github.com/duarte-jfs/openbandparams/tree/master">https://github.com/duarte-jfs/openbandparams/tree/master</a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../../ElectroOpticalSimulators/ElectroOpticalSimulator.html" class="btn btn-neutral float-left" title="ElectroOpticalSimulator" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../building_photonic_device/building_photonic_device.html" class="btn btn-neutral float-right" title="Building a PhotonicDevice" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Duarte Silva, Kaan Sünnetçioğlu.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

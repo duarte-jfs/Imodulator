@@ -942,7 +942,7 @@
    "metadata": {},
    "outputs": [],
    "source": [
-    "charge.transfer_results_to_device(dx=0.01)"
+    "charge.transfer_results_to_device()"
    ]
   },
   {

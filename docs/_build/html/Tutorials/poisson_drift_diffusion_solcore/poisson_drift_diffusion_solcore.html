@@ -23,7 +23,7 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="RF simulation" href="../rf_simulation/rf_simulation.html" />
+    <link rel="next" title="Graded alloys with ChargeSimulatorNN" href="../graded_alloy_nextnano/graded_alloy_nextnano.html" />
     <link rel="prev" title="Optical simulation with FEMWELL" href="../optical_simulation_femwell/optical_simulation_femwell.html" /> 
 </head>
 
@@ -142,12 +142,41 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
 <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../material_properties/material_properties.html">Material properties of InP and InGaAsP</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../material_properties/material_properties.html#Composition-and-bandgap">Composition and bandgap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../material_properties/material_properties.html#Optical-refractive-index">Optical refractive index</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../material_properties/material_properties.html#Band-edge-absorption">Band-edge absorption</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../material_properties/material_properties.html#Doping">Doping</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../material_properties/material_properties.html#Bandgap-narrowing">Bandgap narrowing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../material_properties/material_properties.html#Mobility-and-conductivity">Mobility and conductivity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../material_properties/material_properties.html#Example:-typical-modulator-layers">Example: typical modulator layers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../material_properties/material_properties.html#Parameters-for-the-charge-simulators">Parameters for the charge simulators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../material_properties/material_properties.html#References">References</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="../building_photonic_device/building_photonic_device.html">Building a PhotonicDevice</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../optical_simulation_femwell/optical_simulation_femwell.html">Optical simulation with FEMWELL</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../optical_simulation_femwell/optical_simulation_femwell.html#Mesh-refinement">Mesh refinement</a></li>
 </ul>
 </li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Solving the poisson-drift-diffusion equation with Solcore</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html">Graded alloys with ChargeSimulatorNN</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html#Charge-transport-inputs-for-ChargeSimulatorNN">Charge-transport inputs for ChargeSimulatorNN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html#The-device">The device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html#Create-the-simulators">Create the simulators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html#The-nextnano-input-file">The nextnano input file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html#Run-nextnano">Run nextnano</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html#Check-the-composition">Check the composition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html#Compare-the-abrupt-and-the-graded-interface">Compare the abrupt and the graded interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html#Transfer-the-results-to-the-device">Transfer the results to the device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html#Grading-the-optics-and-the-electro-optic-model-too">Grading the optics and the electro-optic model too</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html#Summary">Summary</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="../rf_simulation/rf_simulation.html">RF simulation</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../rf_simulation/rf_simulation.html#Mesh-refinement">Mesh refinement</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../rf_simulation/rf_simulation.html#Using-a-symmetry-plane">Using a symmetry plane</a></li>
@@ -167,12 +196,24 @@
 <li class="toctree-l2"><a class="reference internal" href="../dc_electro_optical/dc_electro_optical.html#Calculate-the-electro-optic-response">Calculate the electro optic response</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../dc_2d_electro_optical/dc_2d_electro_optical.html">DC electro-optical modulation with a 2D charge solver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../dc_2d_electro_optical/dc_2d_electro_optical.html#Find-the-optical-mode-with-Lumerical-MODE">Find the optical mode with Lumerical MODE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dc_2d_electro_optical/dc_2d_electro_optical.html#Solve-the-charge-transport-equations-in-2D">Solve the charge transport equations in 2D</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../dc_2d_electro_optical/dc_2d_electro_optical.html#2D-results">2D results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dc_2d_electro_optical/dc_2d_electro_optical.html#Cuts-along-a-line">Cuts along a line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dc_2d_electro_optical/dc_2d_electro_optical.html#Transfer-the-results-to-the-device">Transfer the results to the device</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../dc_2d_electro_optical/dc_2d_electro_optical.html#Calculate-the-electro-optic-response">Calculate the electro optic response</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="../polarization_converter/polarization_converter.html">Active polarization controller</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../polarization_converter/polarization_converter.html#Phase-matching-condition">Phase matching condition</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../polarization_converter/polarization_converter.html#Solving-the-PDD">Solving the PDD</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../polarization_converter/polarization_converter.html#Calculate-the-electro-optic-response">Calculate the electro-optic response</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../lateral_pin_diode/lateral_pin_diode.html">Lateral PIN diode</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Benchmarks</span></p>
 <ul>
@@ -847,13 +888,12 @@ Solving IV of the total solar cell...
 <img alt="../../_images/Tutorials_poisson_drift_diffusion_solcore_poisson_drift_diffusion_solcore_9_0.png" src="../../_images/Tutorials_poisson_drift_diffusion_solcore_poisson_drift_diffusion_solcore_9_0.png" />
 </div>
 </div>
-<p>Finally we can send this data to the device where the information is stored as a list of 2D interpolators. Note now that we must create new data to a 2D mesh, therefore, it is required that you input a xmin and xmax. These define the new mesh in the x domain in which the interpolators will be valid. Any point evaluated outside the domain will simply be extrapolated. It is also worth noting that the values of the quantities to be passed to the <code class="docutils literal notranslate"><span class="pre">PhotonicDevice</span></code> will be masked by the polygons
-that were involved in the charge transport simulation.</p>
+<p>Finally we can send this data to the device where the information is stored as a list of 2D interpolators. It is also worth noting that the values of the quantities to be passed to the <code class="docutils literal notranslate"><span class="pre">PhotonicDevice</span></code> will be masked by the polygons that were involved in the charge transport simulation.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">charge</span><span class="o">.</span><span class="n">transfer_results_to_device</span><span class="p">(</span><span class="n">dx</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">charge</span><span class="o">.</span><span class="n">transfer_results_to_device</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -984,32 +1024,6 @@ C:\Users\20230622\AppData\Local\Temp\ipykernel_20516\528315602.py:15: RuntimeWar
 <img alt="../../_images/Tutorials_poisson_drift_diffusion_solcore_poisson_drift_diffusion_solcore_13_3.png" src="../../_images/Tutorials_poisson_drift_diffusion_solcore_poisson_drift_diffusion_solcore_13_3.png" />
 </div>
 </div>
-<p>Here we see a small offset relative to the polygon boundaries. This stems from the fact that we chose a sampling of the x domain of 50nm.</p>
-<p>Notice how above the interpolator extrapolated the charge carrier density to the bottom oxide. This is, of course, not physical. However, when we later use the charge transport data for RF calculations, we will look also for the polygons that have the flag <code class="docutils literal notranslate"><span class="pre">has_charge_transport_data</span></code> and are <code class="docutils literal notranslate"><span class="pre">SemiconductorPolygon</span></code>, thus ensuring that only the polygons that were involved in the charge transport calculations are used. We can verify that:</p>
-<div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
-</pre></div>
-</div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">photopolygon</span> <span class="ow">in</span> <span class="n">eopm</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">photo_polygons</span><span class="p">:</span>
-    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">photopolygon</span><span class="p">,</span> <span class="s2">&quot;has_charge_transport_data&quot;</span><span class="p">):</span>
-        <span class="nb">print</span><span class="p">(</span><span class="n">photopolygon</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">photopolygon</span><span class="o">.</span><span class="n">has_charge_transport_data</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="nboutput nblast docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area docutils container">
-<div class="highlight"><pre>
-p2 True
-p1 True
-wg2 True
-wg1 True
-n True
-substrate False
-</pre></div></div>
-</div>
-<p>The same applies to the electro optical calculations because we will look for polygons that have a valid <code class="docutils literal notranslate"><span class="pre">ElectroOpticalModel</span></code> and <code class="docutils literal notranslate"><span class="pre">has_charge_transport_data</span></code> attribute.</p>
 </section>
 
 
@@ -1017,7 +1031,7 @@ substrate False
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="../optical_simulation_femwell/optical_simulation_femwell.html" class="btn btn-neutral float-left" title="Optical simulation with FEMWELL" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../rf_simulation/rf_simulation.html" class="btn btn-neutral float-right" title="RF simulation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../graded_alloy_nextnano/graded_alloy_nextnano.html" class="btn btn-neutral float-right" title="Graded alloys with ChargeSimulatorNN" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

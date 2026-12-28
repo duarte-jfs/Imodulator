@@ -23,7 +23,7 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Active polarization controller" href="../polarization_converter/polarization_converter.html" />
+    <link rel="next" title="DC electro-optical modulation with a 2D charge solver" href="../dc_2d_electro_optical/dc_2d_electro_optical.html" />
     <link rel="prev" title="RF simulation with charge transport data" href="../rf_simulation_charge_transport/rf_simulation_charge_transport.html" /> 
 </head>
 
@@ -142,12 +142,41 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
 <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../material_properties/material_properties.html">Material properties of InP and InGaAsP</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../material_properties/material_properties.html#Composition-and-bandgap">Composition and bandgap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../material_properties/material_properties.html#Optical-refractive-index">Optical refractive index</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../material_properties/material_properties.html#Band-edge-absorption">Band-edge absorption</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../material_properties/material_properties.html#Doping">Doping</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../material_properties/material_properties.html#Bandgap-narrowing">Bandgap narrowing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../material_properties/material_properties.html#Mobility-and-conductivity">Mobility and conductivity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../material_properties/material_properties.html#Example:-typical-modulator-layers">Example: typical modulator layers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../material_properties/material_properties.html#Parameters-for-the-charge-simulators">Parameters for the charge simulators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../material_properties/material_properties.html#References">References</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="../building_photonic_device/building_photonic_device.html">Building a PhotonicDevice</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../optical_simulation_femwell/optical_simulation_femwell.html">Optical simulation with FEMWELL</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../optical_simulation_femwell/optical_simulation_femwell.html#Mesh-refinement">Mesh refinement</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../poisson_drift_diffusion_solcore/poisson_drift_diffusion_solcore.html">Solving the poisson-drift-diffusion equation with Solcore</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html">Graded alloys with ChargeSimulatorNN</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html#Charge-transport-inputs-for-ChargeSimulatorNN">Charge-transport inputs for ChargeSimulatorNN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html#The-device">The device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html#Create-the-simulators">Create the simulators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html#The-nextnano-input-file">The nextnano input file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html#Run-nextnano">Run nextnano</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html#Check-the-composition">Check the composition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html#Compare-the-abrupt-and-the-graded-interface">Compare the abrupt and the graded interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html#Transfer-the-results-to-the-device">Transfer the results to the device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html#Grading-the-optics-and-the-electro-optic-model-too">Grading the optics and the electro-optic model too</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../graded_alloy_nextnano/graded_alloy_nextnano.html#Summary">Summary</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="../rf_simulation/rf_simulation.html">RF simulation</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../rf_simulation/rf_simulation.html#Mesh-refinement">Mesh refinement</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../rf_simulation/rf_simulation.html#Using-a-symmetry-plane">Using a symmetry plane</a></li>
@@ -167,12 +196,24 @@
 <li class="toctree-l2"><a class="reference internal" href="#Calculate-the-electro-optic-response">Calculate the electro optic response</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../dc_2d_electro_optical/dc_2d_electro_optical.html">DC electro-optical modulation with a 2D charge solver</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../dc_2d_electro_optical/dc_2d_electro_optical.html#Find-the-optical-mode-with-Lumerical-MODE">Find the optical mode with Lumerical MODE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dc_2d_electro_optical/dc_2d_electro_optical.html#Solve-the-charge-transport-equations-in-2D">Solve the charge transport equations in 2D</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../dc_2d_electro_optical/dc_2d_electro_optical.html#2D-results">2D results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dc_2d_electro_optical/dc_2d_electro_optical.html#Cuts-along-a-line">Cuts along a line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dc_2d_electro_optical/dc_2d_electro_optical.html#Transfer-the-results-to-the-device">Transfer the results to the device</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../dc_2d_electro_optical/dc_2d_electro_optical.html#Calculate-the-electro-optic-response">Calculate the electro optic response</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="../polarization_converter/polarization_converter.html">Active polarization controller</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../polarization_converter/polarization_converter.html#Phase-matching-condition">Phase matching condition</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../polarization_converter/polarization_converter.html#Solving-the-PDD">Solving the PDD</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../polarization_converter/polarization_converter.html#Calculate-the-electro-optic-response">Calculate the electro-optic response</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../lateral_pin_diode/lateral_pin_diode.html">Lateral PIN diode</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Benchmarks</span></p>
 <ul>
@@ -846,7 +887,7 @@ loss - mode 4: 4554.66 dB/cm
 <span class="n">nelements</span> <span class="o">=</span> <span class="p">[]</span>
 
 <span class="n">mode</span><span class="o">.</span><span class="n">make_mesh</span><span class="p">()</span>
-<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">):</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;--- Refinement iteration </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2"> ---&quot;</span><span class="p">)</span>
 
     <span class="n">mode</span><span class="o">.</span><span class="n">compute_modes</span><span class="p">(</span>
@@ -883,24 +924,6 @@ loss - mode 4: 4554.66 dB/cm
 <div class="highlight"><pre>
 --- Refinement iteration 0 ---
 neff: 3.208872, loss: 0.81 dB/cm, nelements: 1059
---- Refinement iteration 1 ---
-neff: 3.208569, loss: 0.82 dB/cm, nelements: 1247
---- Refinement iteration 2 ---
-neff: 3.208517, loss: 0.82 dB/cm, nelements: 1425
---- Refinement iteration 3 ---
-neff: 3.208557, loss: 0.82 dB/cm, nelements: 1809
---- Refinement iteration 4 ---
-neff: 3.209108, loss: 0.80 dB/cm, nelements: 2079
---- Refinement iteration 5 ---
-neff: 3.209102, loss: 0.80 dB/cm, nelements: 2471
---- Refinement iteration 6 ---
-neff: 3.209294, loss: 0.80 dB/cm, nelements: 3849
---- Refinement iteration 7 ---
-neff: 3.209452, loss: 0.80 dB/cm, nelements: 5351
---- Refinement iteration 8 ---
-neff: 3.209550, loss: 1.08 dB/cm, nelements: 7799
---- Refinement iteration 9 ---
-neff: 3.209591, loss: 1.04 dB/cm, nelements: 10423
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
@@ -989,20 +1012,20 @@ neff: 3.209591, loss: 1.04 dB/cm, nelements: 10423
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-Effective index - mode 0: 3.2096
-loss - mode 0: 1.16 dB/cm
+Effective index - mode 0: 3.2086
+loss - mode 0: 0.82 dB/cm
 #------------------------------------------#
-Effective index - mode 1: 3.2027
+Effective index - mode 1: 3.2021
 loss - mode 1: 1.45 dB/cm
 #------------------------------------------#
-Effective index - mode 2: 3.0693
-loss - mode 2: 3928.81 dB/cm
+Effective index - mode 2: 3.0656
+loss - mode 2: 2774.17 dB/cm
 #------------------------------------------#
-Effective index - mode 3: 3.0548
-loss - mode 3: 27155.99 dB/cm
+Effective index - mode 3: 3.0481
+loss - mode 3: 26085.41 dB/cm
 #------------------------------------------#
-Effective index - mode 4: 3.0321
-loss - mode 4: 4488.75 dB/cm
+Effective index - mode 4: 3.0307
+loss - mode 4: 4404.82 dB/cm
 #------------------------------------------#
 </pre></div></div>
 </div>
@@ -1160,7 +1183,7 @@ Solving IV of the total solar cell...
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">charge</span><span class="o">.</span><span class="n">transfer_results_to_device</span><span class="p">(</span><span class="n">dx</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">charge</span><span class="o">.</span><span class="n">transfer_results_to_device</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -1201,17 +1224,38 @@ Text(0, 0.5, &#39;y (um)&#39;)
 </div>
 </div>
 <p>We can now calculate the <span class="math notranslate nohighlight">\(\Delta \bar{\epsilon}(x,y,V)\)</span></p>
-<div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">EO</span><span class="o">.</span><span class="n">get_epsilon_optical</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+c:\Users\20230622\AppData\Local\anaconda3\envs\imodulator_venv\lib\site-packages\pint\facets\numpy\numpy_func.py:322: RuntimeWarning: invalid value encountered in sqrt
+  result_magnitude = func(*stripped_args, **stripped_kwargs)
+c:\Users\20230622\AppData\Local\anaconda3\envs\imodulator_venv\lib\site-packages\pint\facets\numpy\numpy_func.py:322: RuntimeWarning: overflow encountered in exp
+  result_magnitude = func(*stripped_args, **stripped_kwargs)
+c:\Users\20230622\AppData\Local\anaconda3\envs\imodulator_venv\lib\site-packages\pint\facets\plain\quantity.py:1006: RuntimeWarning: divide by zero encountered in divide
+  magnitude = magnitude_op(new_self._magnitude, other._magnitude)
+c:\Users\20230622\AppData\Local\anaconda3\envs\imodulator_venv\lib\site-packages\pint\facets\plain\quantity.py:1006: RuntimeWarning: invalid value encountered in divide
+  magnitude = magnitude_op(new_self._magnitude, other._magnitude)
+c:\Users\20230622\AppData\Local\anaconda3\envs\imodulator_venv\lib\site-packages\pint\facets\numpy\numpy_func.py:322: RuntimeWarning: invalid value encountered in log
+  result_magnitude = func(*stripped_args, **stripped_kwargs)
+c:\Users\20230622\AppData\Local\anaconda3\envs\imodulator_venv\lib\site-packages\pint\facets\plain\quantity.py:1271: RuntimeWarning: invalid value encountered in power
+  magnitude = new_self._magnitude**exponent
+c:\Users\20230622\AppData\Local\anaconda3\envs\imodulator_venv\lib\site-packages\pint\facets\plain\quantity.py:1271: RuntimeWarning: invalid value encountered in sqrt
+  magnitude = new_self._magnitude**exponent
+</pre></div></div>
+</div>
 <p>It is instructive to understand the structure of the <code class="docutils literal notranslate"><span class="pre">EO.epsilon_optical</span></code> object as it became quite complex out of necessity to allow for future models. This object is stored as a dictionary. Each key of this dictionary aims to capture the effects induced by an <code class="docutils literal notranslate"><span class="pre">ElectroOpticalModel</span></code>. In our case we have only <code class="docutils literal notranslate"><span class="pre">InGaAsPElectroOpticalModel</span></code>:</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">EO</span><span class="o">.</span><span class="n">epsilon_optical</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span>
@@ -1219,7 +1263,7 @@ Text(0, 0.5, &#39;y (um)&#39;)
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
@@ -1231,7 +1275,7 @@ dict_keys([&#39;InGaAsPElectroOpticalModel&#39;])
 to focus on optimizing field effects rather than charge effects since they are fundamentally limited. If you are designing for lower frequencies you may be interested in a balance between charge effects and field effects. The structure of this nested dictionary gives you two keys: <code class="docutils literal notranslate"><span class="pre">dperms</span></code> and <code class="docutils literal notranslate"><span class="pre">labels</span></code>. The <code class="docutils literal notranslate"><span class="pre">dperms</span></code> are the actual changes in permitivity induced by the various effects, and the <code class="docutils literal notranslate"><span class="pre">labels</span></code> is just a list which lets you retrieve the <code class="docutils literal notranslate"><span class="pre">dperm</span></code> for each of the effects. The
 <code class="docutils literal notranslate"><span class="pre">dperms</span></code> array has a shape of the shape [3,3,mesh points, voltage values, effects].</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">EO</span><span class="o">.</span><span class="n">epsilon_optical</span><span class="p">[</span><span class="s2">&quot;InGaAsPElectroOpticalModel&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
@@ -1246,13 +1290,13 @@ to focus on optimizing field effects rather than charge effects since they are f
 <div class="output_area docutils container">
 <div class="highlight"><pre>
 dict_keys([&#39;dperms&#39;, &#39;labels&#39;])
-(3, 3, 2247, 21, 5)
+(3, 3, 4419, 21, 5)
 [&#39;Bandfilling&#39;, &#39;Plasma&#39;, &#39;Intervalence&#39;, &#39;Pockels&#39;, &#39;Kerr&#39;]
 </pre></div></div>
 </div>
 <p>Armed with this information we can actually inspect the <span class="math notranslate nohighlight">\(\Delta \bar{\epsilon}\)</span> for the various effects:</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Here we will inspect some of the calculated properties</span>
@@ -1320,7 +1364,7 @@ dict_keys([&#39;dperms&#39;, &#39;labels&#39;])
 <li><p>We will calculate the electro-optic response with respect to 0V.</p></li>
 </ul>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Calculate the EO response for all voltages</span>
@@ -1446,7 +1490,7 @@ dict_keys([&#39;dperms&#39;, &#39;labels&#39;])
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="../rf_simulation_charge_transport/rf_simulation_charge_transport.html" class="btn btn-neutral float-left" title="RF simulation with charge transport data" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../polarization_converter/polarization_converter.html" class="btn btn-neutral float-right" title="Active polarization controller" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../dc_2d_electro_optical/dc_2d_electro_optical.html" class="btn btn-neutral float-right" title="DC electro-optical modulation with a 2D charge solver" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

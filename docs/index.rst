@@ -108,6 +108,7 @@ This work was funded by the European Union through the QuGANTIC project and the 
    Tutorials/dc_electro_optical/dc_electro_optical
    Tutorials/dc_2d_electro_optical/dc_2d_electro_optical
    Tutorials/polarization_converter/polarization_converter
+   Tutorials/lateral_pin_diode/lateral_pin_diode
 
 .. toctree::
    :maxdepth: 3
